@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-05",
+  "policy": {
+    "delivery": "2-4 connected implementation goals",
+    "promotion": "Carry demonstrated understanding forward; no explicit comfort declaration",
+    "language": "Plain English; learning answers in any programming language, pseudocode, or diagrams; original Go/SQL semantics must remain correct",
+    "feedback": "Visual-first; one focused action",
+    "sourceClosureReason": "Superseded, not achieved",
+    "databaseStart": "G65 can begin now with the existing storage boundary",
+    "interviewMode": "One small interview problem initially; deepen future problems using prior answers",
+    "nextTask": {
+      "sequence": "SEQ-01",
+      "issue": 78
+    }
+  },
+  "assignments": [
+    {
+      "key": "request-input",
+      "issue": 64,
+      "sourceIssues": [
+        64,
+        66,
+        75
+      ],
+      "guide": "docs/curriculum/assignments/request-input.md",
+      "sequence": "SEQ-07",
+      "prerequisiteIssues": [
+        59
+      ]
+    },
+    {
+      "key": "public-errors",
+      "issue": 70,
+      "sourceIssues": [
+        70,
+        71,
+        74,
+        76
+      ],
+      "guide": "docs/curriculum/assignments/public-errors.md",
+      "sequence": "SEQ-08",
+      "prerequisiteIssues": [
+        59
+      ]
+    },
+    {
+      "key": "honest-output",
+      "issue": 60,
+      "sourceIssues": [
+        20,
+        46,
+        60,
+        62
+      ],
+      "guide": "docs/curriculum/assignments/honest-output.md",
+      "sequence": "SEQ-04",
+      "prerequisiteIssues": [
+        59
+      ]
+    },
+    {
+      "key": "application-lifetime",
+      "issue": 59,
+      "sourceIssues": [
+        55,
+        56,
+        58,
+        59
+      ],
+      "guide": "docs/curriculum/assignments/application-lifetime.md",
+      "sequence": "SEQ-02",
+      "prerequisiteIssues": []
+    },
+    {
+      "key": "identity-safety",
+      "issue": 65,
+      "sourceIssues": [
+        61,
+        65,
+        72,
+        73
+      ],
+      "guide": "docs/curriculum/assignments/identity-safety.md",
+      "sequence": "SEQ-03",
+      "prerequisiteIssues": []
+    },
+    {
+      "key": "runtime-guards",
+      "issue": 51,
+      "sourceIssues": [
+        51,
+        77
+      ],
+      "guide": "docs/curriculum/assignments/runtime-guards.md",
+      "sequence": "SEQ-05",
+      "prerequisiteIssues": []
+    }
+  ],
+  "database": [
+    {
+      "day": "G65",
+      "issue": 78,
+      "guide": "docs/curriculum/assignments/g65-postgres-store.md",
+      "sequence": "SEQ-01",
+      "prerequisiteIssues": []
+    },
+    {
+      "day": "G66",
+      "issue": 79,
+      "guide": "docs/curriculum/assignments/g66-sql-runtime.md",
+      "sequence": "SEQ-06",
+      "prerequisiteIssues": [
+        78,
+        59,
+        65,
+        60,
+        51
+      ]
+    },
+    {
+      "day": "G67",
+      "issue": 80,
+      "guide": "docs/curriculum/assignments/g67-atomic-retries.md",
+      "sequence": "SEQ-09",
+      "prerequisiteIssues": [
+        79,
+        64,
+        70
+      ]
+    },
+    {
+      "day": "G68",
+      "issue": 81,
+      "guide": "docs/curriculum/assignments/g68-sql-query-depth.md",
+      "sequence": "SEQ-10",
+      "prerequisiteIssues": [
+        80
+      ]
+    }
+  ]
+}
+
