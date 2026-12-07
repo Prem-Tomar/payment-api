@@ -95,6 +95,8 @@ func createPaymentIntentHandler(useCase application.CreatePaymentIntentUseCase) 
 				ErrGatewayTimeout,
 				"request deadline exceeded",
 			)
+
+			return
 		}
 		if errors.Is(err, application.ErrNotImplemented) {
 			writeError(

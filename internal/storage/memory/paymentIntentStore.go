@@ -41,6 +41,10 @@ func (s *PaymentIntentStore) Save(
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
+	if _, exists := s.records[key]; exists {
+		return application.ErrPaymentIntentAlreadyExists
+	}
+	
 	s.records[key] = record
 	return nil
 }

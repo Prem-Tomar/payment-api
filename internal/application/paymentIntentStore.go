@@ -1,6 +1,10 @@
 package application
 
-import "context"
+import ("context" 
+"errors"
+)
+
+var ErrPaymentIntentAlreadyExists = errors.New("payment intent already exists")
 
 type PaymentIntentRecord struct {
 	ID         string
