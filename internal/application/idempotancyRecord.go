@@ -5,6 +5,7 @@ import (
 )
 
 type IdempotencyRecord struct {
+	MerchantID  string
 	Key         string
 	Operation   string
 	RequestHash string
@@ -14,6 +15,7 @@ type IdempotencyRecord struct {
 
 type IdempotencyRecordStore interface {
 	Get(
+		merchantId string,
 		key string,
 		operation string,
 	) (IdempotencyRecord, bool, error)
