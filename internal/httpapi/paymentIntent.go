@@ -8,6 +8,7 @@ import (
 
 	"github.com/Prem-Tomar/payment-api/internal/application"
 	"github.com/Prem-Tomar/payment-api/internal/httpapi/dto"
+	"github.com/Prem-Tomar/payment-api/internal/httpapi/utility"
 	"github.com/gin-gonic/gin"
 )
 
@@ -120,12 +121,11 @@ func createPaymentIntentHandler(useCase application.CreatePaymentIntentUseCase) 
 			)
 			return
 		}
-
-		response := dto.CreatePaymentIntentResponse{
-			Status: string(result.Status),
-			ID:     result.ID,
-		}
-
+		// response := dto.CreatePaymentIntentResponse{
+		// 	Status: string(result.Status),
+		// 	ID:     result.ID,
+		// }
+		response := utility.CreatePaymentIntentResponseHelper(result)
 		c.JSON(http.StatusCreated, response)
 
 	}
