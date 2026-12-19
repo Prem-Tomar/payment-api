@@ -1,36 +1,36 @@
 package config
 
-import ( 
-	"time"
+import (
 	"fmt"
+	"time"
 )
 
 type DatabaseConfig struct {
-	URL string
-	MaxOpenConns int
-	MaxIdleConns int
+	URL             string
+	MaxOpenConns    int
+	MaxIdleConns    int
 	ConnMaxLifetime time.Duration
-	PingTimeout time.Duration
+	PingTimeout     time.Duration
 }
 
 func LoadDatabase() (DatabaseConfig, error) {
-	maxOpenConns , err := getIntEnv("DB_MAX_OPEN_CONNS" , 10)
+	maxOpenConns, err := getIntEnv("DB_MAX_OPEN_CONNS", 10)
 	if err != nil {
-		return DatabaseConfig{} , err
+		return DatabaseConfig{}, err
 	}
 
-	maxIdleConns, err := getIntEnv("DB_MAX_IDLE_CONNS" , 5)
-	if err !=nil {
-		return DatabaseConfig{} , err
+	maxIdleConns, err := getIntEnv("DB_MAX_IDLE_CONNS", 5)
+	if err != nil {
+		return DatabaseConfig{}, err
 	}
 
 	connMaxLifetime, err := getDurationEnv(
 		"DB_CONN_MAX_LIFETIME",
-		30 * time.Minute,
+		30*time.Minute,
 	)
 
-	if err !=nil {
-		return DatabaseConfig{} , err
+	if err != nil {
+		return DatabaseConfig{}, err
 	}
 	pingTimeout, err := getDurationEnv(
 		"DB_PING_TIMEOUT",

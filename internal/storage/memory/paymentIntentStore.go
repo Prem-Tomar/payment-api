@@ -44,7 +44,7 @@ func (s *PaymentIntentStore) Save(
 	if _, exists := s.records[key]; exists {
 		return application.ErrPaymentIntentAlreadyExists
 	}
-	
+
 	s.records[key] = record
 	return nil
 }

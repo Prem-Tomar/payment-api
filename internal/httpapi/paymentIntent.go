@@ -67,15 +67,18 @@ func createPaymentIntentHandler(useCase application.CreatePaymentIntentUseCase) 
 		customerRef, _ := normalizeReference(request.CustomerRef, false)
 
 		metadata := buildRequestMetadata(c)
-		_ = metadata
+		if metadata.IdempotencyKey == "" || metadata.MerchantID == "" || metadata.RequestID == "" {
+			writeError(c, http.StatusBadRequest, ErrValidation, "required request metadata is missing")
+			return
+		}
 
 		input := application.CreatePaymentIntentInput{
 			MerchantRef: merchantRef,
 			CustomerRef: customerRef,
 			Amount:      int(request.Amount),
 			Currency:    currency,
+			Metadata: metadata,
 		}
-
 		result, err := useCase.CreatePaymentIntent(c.Request.Context(), input)
 
 		if errors.Is(err, context.Canceled) {
@@ -152,6 +155,15 @@ func getPaymentIntentHandler(useCase application.GetPaymentIntentUseCase) gin.Ha
 			},
 		)
 
+		if errors.Is(err, application.ErrInvalidRequestMetadata) {
+	writeError(
+		c,
+		http.StatusBadRequest,
+		ErrValidation,
+		"required request metadata is missing",
+	)
+	return
+}
 		if errors.Is(err, application.ErrPaymentIntentNotFound) {
 			writeError(
 				c,

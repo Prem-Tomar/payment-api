@@ -1,7 +1,8 @@
 package application
 
-import ("context" 
-"errors"
+import (
+	"context"
+	"errors"
 )
 
 var ErrPaymentIntentAlreadyExists = errors.New("payment intent already exists")

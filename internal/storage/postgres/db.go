@@ -10,14 +10,14 @@ import (
 )
 
 func open(
-	ctx context.Context , cfg config.DatabaseConfig,
+	ctx context.Context, cfg config.DatabaseConfig,
 ) (*sql.DB, error) {
-	
+
 	if strings.TrimSpace(cfg.URL) == "" {
-		return nil , fmt.Errorf("DATABASE_URL is required")
+		return nil, fmt.Errorf("DATABASE_URL is required")
 	}
 
-	if cfg.MaxOpenConns <1 {
+	if cfg.MaxOpenConns < 1 {
 		return nil, fmt.Errorf("maximum open connections must be at least 1")
 	}
 
@@ -26,12 +26,12 @@ func open(
 	}
 
 	if cfg.PingTimeout <= 0 {
-		return nil , fmt.Errorf("ping timeout must be positive")
+		return nil, fmt.Errorf("ping timeout must be positive")
 	}
 
-	db, err := sql.Open("pgx" , cfg.URL) 
+	db, err := sql.Open("pgx", cfg.URL)
 	if err != nil {
-		return nil, fmt.Errorf("open PostgresSQL databse : %w" , err)
+		return nil, fmt.Errorf("open PostgresSQL databse : %w", err)
 	}
 
 	db.SetMaxOpenConns(cfg.MaxOpenConns)
@@ -42,7 +42,7 @@ func open(
 		ctx, cfg.PingTimeout,
 	)
 	defer cancel()
-	
+
 	if err := db.PingContext(pingCtx); err != nil {
 		_ = db.Close()
 		return nil, fmt.Errorf("ping PostgresSQL database: %w", err)
@@ -50,5 +50,4 @@ func open(
 
 	return db, nil
 
-} 
-	
+}

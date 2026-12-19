@@ -3,15 +3,25 @@ package application
 import (
 	"context"
 	"errors"
+
+	"github.com/Prem-Tomar/payment-api/internal/httpapi"
 )
 
 var ErrNotImplemented = errors.New("Payment creation intent is not implemented")
+var ErrInvalidRequestMetadata = errors.New("required request metadata is missing")
+
+// type RequestMetadata struct {
+// 	RequestID      string
+// 	IdempotencyKey string
+// 	MerchantID     string
+// }
 
 type CreatePaymentIntentInput struct {
 	MerchantRef string
 	CustomerRef string
 	Amount      int
 	Currency    string
+	Metadata    RequestMetadata
 }
 
 type CreatePaymentIntentResult struct {
