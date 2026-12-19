@@ -11,3 +11,5 @@ func CreatePaymentIntentResponseHelper(result application.CreatePaymentIntentRes
 		ID:     result.ID,
 	}
 }
+
+// SEQ  4 Done
