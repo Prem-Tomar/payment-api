@@ -77,7 +77,7 @@ func createPaymentIntentHandler(useCase application.CreatePaymentIntentUseCase) 
 			CustomerRef: customerRef,
 			Amount:      int(request.Amount),
 			Currency:    currency,
-			Metadata: metadata,
+			Metadata:    metadata,
 		}
 		result, err := useCase.CreatePaymentIntent(c.Request.Context(), input)
 
@@ -156,14 +156,14 @@ func getPaymentIntentHandler(useCase application.GetPaymentIntentUseCase) gin.Ha
 		)
 
 		if errors.Is(err, application.ErrInvalidRequestMetadata) {
-	writeError(
-		c,
-		http.StatusBadRequest,
-		ErrValidation,
-		"required request metadata is missing",
-	)
-	return
-}
+			writeError(
+				c,
+				http.StatusBadRequest,
+				ErrValidation,
+				"required request metadata is missing",
+			)
+			return
+		}
 		if errors.Is(err, application.ErrPaymentIntentNotFound) {
 			writeError(
 				c,

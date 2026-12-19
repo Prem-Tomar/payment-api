@@ -3,8 +3,6 @@ package application
 import (
 	"context"
 	"errors"
-
-	"github.com/Prem-Tomar/payment-api/internal/httpapi"
 )
 
 var ErrNotImplemented = errors.New("Payment creation intent is not implemented")
@@ -51,15 +49,35 @@ func (PaymentIntentService) CreatePaymentIntent(ctx context.Context, input Creat
 	}, nil
 }
 
-type FakePaymentIntentService struct{}
+// service class
+type FakePaymentIntentService struct {
+	idGenerator PaymentIntentIDGenerator
+}
 
-func (FakePaymentIntentService) CreatePaymentIntent(ctx context.Context, input CreatePaymentIntentInput) (CreatePaymentIntentResult, error) {
+// constructor
+func NewFakePaymentIntentService(idGenerator PaymentIntentIDGenerator) FakePaymentIntentService {
+	return FakePaymentIntentService{
+		idGenerator: idGenerator,
+	}
+}
+
+func (s FakePaymentIntentService) CreatePaymentIntent(ctx context.Context, input CreatePaymentIntentInput) (CreatePaymentIntentResult, error) {
 	if err := ctx.Err(); err != nil {
 		return CreatePaymentIntentResult{}, err
 	}
 
+	if input.Metadata.RequestID == "" ||
+		input.Metadata.IdempotencyKey == "" ||
+		input.Metadata.MerchantID == "" {
+		return CreatePaymentIntentResult{}, ErrInvalidRequestMetadata
+	}
+
+	if s.idGenerator == nil {
+		return CreatePaymentIntentResult{}, errors.New("payment intent ID generator is required")
+	}
+
 	return CreatePaymentIntentResult{
-		ID:      "fake-payment-intent-001",
+		ID:      s.idGenerator.NewID(),
 		Status:  PaymentIntentStateCreated,
 		Message: "Fake payment intent result.",
 	}, nil

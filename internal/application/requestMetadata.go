@@ -1,4 +1,3 @@
-
 package application
 
 type RequestMetadata struct {
