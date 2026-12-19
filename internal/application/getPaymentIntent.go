@@ -3,6 +3,7 @@ package application
 import (
 	"context"
 	"errors"
+	"strings"
 )
 
 var ErrPaymentIntentNotFound = errors.New("payment intent not found")
@@ -30,10 +31,15 @@ func NewPaymentIntentQueryService(store PaymentIntentStore) *PaymentIntentQueryS
 }
 
 func (s *PaymentIntentQueryService) GetPaymentIntent(ctx context.Context, input GetPaymentIntentInput) (GetPaymentIntentResult, error) {
+
+	if strings.TrimSpace(input.MerchantID) == "" {
+		return GetPaymentIntentResult{}, ErrMerchantScopeRequired
+	}
 	record, found, err := s.store.Get(ctx, input.MerchantID, input.ID)
 	if err != nil {
 		return GetPaymentIntentResult{}, err
 	}
+
 	if !found {
 		return GetPaymentIntentResult{}, ErrPaymentIntentNotFound
 	}

@@ -7,6 +7,9 @@ import (
 
 var ErrNotImplemented = errors.New("Payment creation intent is not implemented")
 var ErrInvalidRequestMetadata = errors.New("required request metadata is missing")
+var ErrMerchantScopeRequired = errors.New(
+	"merchant identity is required",
+)
 
 // type RequestMetadata struct {
 // 	RequestID      string

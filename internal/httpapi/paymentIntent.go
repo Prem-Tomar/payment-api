@@ -164,6 +164,10 @@ func getPaymentIntentHandler(useCase application.GetPaymentIntentUseCase) gin.Ha
 			)
 			return
 		}
+		if errors.Is(err, application.ErrMerchantScopeRequired) {
+			writeError(c, http.StatusBadRequest, ErrInvalidReference, "merchant Identity is required")
+			return
+		}
 		if errors.Is(err, application.ErrPaymentIntentNotFound) {
 			writeError(
 				c,
